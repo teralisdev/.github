@@ -20,7 +20,6 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const OUT = process.argv[2] || 'profile-out';
 const BASE = process.env.SITE || 'http://localhost:4321';
-const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright-core');
 
 const GROUND = '#1E211F';
 const OAT = '#F0EDE5';
@@ -31,19 +30,23 @@ const ICONS = ['kozyn', 'tuistore', 'ltui', 'gheat', 'snowfall', 'seradon', 'lab
 
 mkdirSync(OUT, { recursive: true });
 
-/* Icon tiles. 34 units of icon inside a 48 unit tile, then 14 units of nothing
- * on the right so a floated tile keeps its distance from the text beside it:
- * GitHub strips margin and hspace from an img. */
+/* Icon tiles. A 64 unit tile, sat 4 units down in a box 72 tall and 80 wide.
+ * The height is three lines of README text, so a floated tile has the name, the
+ * line and the link beside it and nothing wraps underneath. The 16 units of
+ * nothing on the right keep the text off the tile: GitHub strips margin and
+ * hspace from an img. TILES=1 stops here, since the tiles need no browser. */
 for (const name of ICONS) {
   const src = readFileSync(`assets/icon-${name}.svg`, 'utf8');
   const dots = src.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-  writeFileSync(`${OUT}/tile-${name}.svg`,
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 48">`
-    + `<rect width="48" height="48" rx="9" fill="${GROUND}"/>`
-    + `<g fill="${OAT}" transform="translate(7 7)">${dots}</g></svg>\n`);
-  console.log(`tile-${name}.svg`);
+  writeFileSync(`${OUT}/mark-${name}.svg`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 72">`
+    + `<rect y="4" width="64" height="64" rx="12" fill="${GROUND}"/>`
+    + `<g fill="${OAT}" transform="translate(10 14) scale(1.2941)">${dots}</g></svg>\n`);
+  console.log(`mark-${name}.svg`);
 }
+if (process.env.TILES) process.exit(0);
 
+const { chromium } = await import(process.env.PLAYWRIGHT || 'playwright-core');
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const p = await b.newPage({ viewport: { width: 1280, height: 600 }, deviceScaleFactor: 2 });
 
