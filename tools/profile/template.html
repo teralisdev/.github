@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Art for the GitHub organisation profile, drawn by the site's own terrain,
+     wordmark and grain so the profile page and teralis.dev are the same thing.
+     Served from a checkout of the site repo; see build-profile.mjs. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/src/fonts.css">
+<style>
+:root{--ground:#1E211F;--oat:#F0EDE5}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{font-family:'Martian Mono',monospace;color:var(--oat)}
+.card{position:relative;overflow:hidden;background:var(--ground);border-radius:14px}
+.terrain{position:absolute;left:0;right:0;bottom:0;margin:0;z-index:0;
+  font-family:'Martian Mono',monospace;font-size:11px;line-height:1.02;white-space:pre;
+  overflow:hidden;color:var(--oat);opacity:.9}
+.veil{position:absolute;left:0;right:0;bottom:0;z-index:1;
+  background:linear-gradient(to bottom,var(--ground) 0%,transparent 42%)}
+.grain{position:absolute;inset:0;z-index:4;opacity:.12;mix-blend-mode:overlay;
+  width:100%;height:100%}
+
+/* banner */
+.banner{width:1280px;height:440px}
+.banner .terrain,.banner .veil{height:56%}
+.banner .terrain{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 36%,#000 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 36%,#000 100%)}
+.inner{position:relative;z-index:2;padding:58px 64px}
+.markbox{width:700px}
+.mark{display:block;width:100%;height:auto}
+.sub{margin:22px 0 0;font-size:17px;letter-spacing:.02em;color:rgba(240,237,229,.74);
+  max-width:46ch;line-height:1.5}
+.tag{position:absolute;right:64px;top:62px;z-index:3;font-size:12px;letter-spacing:.24em;
+  text-transform:uppercase;color:rgba(240,237,229,.5)}
+
+/* footer: the same range, cropped to its horizon and first ridges */
+.footer{width:1280px;height:150px}
+.footer .terrain{top:-104px;bottom:auto;height:270px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 36%,#000 62%,#000 100%);
+  mask-image:linear-gradient(to bottom,transparent 36%,#000 62%,#000 100%)}
+.footer .veil{display:none}
+
+/* section rule: a label and a hairline, on nothing */
+.rule{width:1280px;height:40px;display:flex;align-items:center;gap:22px;color:var(--ink)}
+.rule span{font-size:15px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;
+  white-space:nowrap}
+.rule i{flex:1;height:1.5px;background:currentColor;opacity:.28}
+</style></head>
+<body>
+<div id="stage"></div>
+<script type="module">
+import { Terrain } from '/src/terrain.js';
+import { Wordmark } from '/src/wordmark.js';
+import { startGrain } from '/src/grain.js';
+
+const q = new URLSearchParams(location.search);
+const kind = q.get('kind') || 'banner';
+const stage = document.getElementById('stage');
+await document.fonts.load('900 40px Anybody');
+await document.fonts.load('500 15px "Martian Mono"');
+
+function terrain(el, opts) {
+  const t = new Terrain(el, opts);
+  t.camZ = Number(q.get('seed') || 0);
+  for (let i = 0; i < 90; i++) t.step(1 / 30);
+}
+
+if (kind === 'banner') {
+  stage.innerHTML = `<div class="card banner">
+    <pre class="terrain" data-terrain></pre><div class="veil"></div>
+    <div class="inner">
+      <div class="markbox"><canvas class="mark" data-wordmark></canvas></div>
+      <p class="sub"></p>
+    </div>
+    <span class="tag"></span>
+    <canvas class="grain" data-grain></canvas></div>`;
+  stage.querySelector('.sub').textContent = q.get('sub') || '';
+  stage.querySelector('.tag').textContent = q.get('tag') || '';
+  terrain(stage.querySelector('[data-terrain]'),
+    { horizonFrac: 0.92, heightScale: 118, cruise: 27, layers: 12 });
+  const w = new Wordmark(stage.querySelector('[data-wordmark]'), 'TERALIS', { fit: 1.0 });
+  for (let i = 0; i < 140; i++) w.step(1 / 30);
+  startGrain(stage.querySelector('[data-grain]'), { fps: 1, size: 150, scale: 2 });
+} else if (kind === 'footer') {
+  stage.innerHTML = `<div class="card footer">
+    <pre class="terrain" data-terrain></pre><div class="veil"></div>
+    <canvas class="grain" data-grain></canvas></div>`;
+  terrain(stage.querySelector('[data-terrain]'),
+    { horizonFrac: 0.92, heightScale: 118, cruise: 27, layers: 12 });
+  startGrain(stage.querySelector('[data-grain]'), { fps: 1, size: 150, scale: 2 });
+} else {
+  stage.innerHTML = `<div class="rule"><span></span><i></i></div>`;
+  stage.firstChild.style.setProperty('--ink', q.get('ink') || '#F0EDE5');
+  stage.querySelector('span').textContent = q.get('label') || '';
+}
+await document.fonts.ready;
+window.__ready = true;
+</script></body></html>
