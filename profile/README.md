@@ -3,11 +3,11 @@
 <p align="center">
   <a href="https://teralis.dev"><b>teralis.dev</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://teralis.dev/about.html">About</a>
+  <a href="https://teralis.dev/about">About</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://teralis.dev/portfolio.html">Portfolio</a>
+  <a href="https://teralis.dev/portfolio">Portfolio</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://teralis.dev/labs.html">Labs</a>
+  <a href="https://teralis.dev/labs">Labs</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="mailto:contact@teralis.dev">contact@teralis.dev</a>
 </p>
@@ -49,7 +49,7 @@ If you are building something, we would like to hear about it:
 </h3>
 
 <p>
-  <a href="https://kozyn.net"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/tile-kozyn.svg" alt="" width="62" height="48" align="left"></a>
+  <a href="https://kozyn.net"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/mark-kozyn.svg" alt="" width="80" height="72" align="left"></a>
   <b>Kozyn</b><br>
   Track similarity for DJs<br>
   <a href="https://kozyn.net">kozyn.net</a>
@@ -65,21 +65,21 @@ If you are building something, we would like to hear about it:
 </h3>
 
 <p>
-  <a href="https://github.com/Gheat1/tuistore"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/tile-tuistore.svg" alt="" width="62" height="48" align="left"></a>
+  <a href="https://github.com/Gheat1/tuistore"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/mark-tuistore.svg" alt="" width="80" height="72" align="left"></a>
   <b>tuistore</b><br>
   An app store for the terminal<br>
   <a href="https://github.com/Gheat1/tuistore">github.com/Gheat1/tuistore</a>
 </p>
 
 <p>
-  <a href="https://github.com/runpantheon/ltui"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/tile-ltui.svg" alt="" width="62" height="48" align="left"></a>
+  <a href="https://github.com/runpantheon/ltui"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/mark-ltui.svg" alt="" width="80" height="72" align="left"></a>
   <b>ltui</b><br>
   Terminal UIs for issue trackers<br>
   <a href="https://github.com/runpantheon/ltui">github.com/runpantheon/ltui</a>
 </p>
 
 <p>
-  <a href="https://gheat.net"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/tile-gheat.svg" alt="" width="62" height="48" align="left"></a>
+  <a href="https://gheat.net"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/mark-gheat.svg" alt="" width="80" height="72" align="left"></a>
   <b>gheat.net</b><br>
   Tools, games and systems<br>
   <a href="https://gheat.net">gheat.net</a>
@@ -98,21 +98,21 @@ Experiments and small tools. These are things we made rather than things we
 backed.
 
 <p>
-  <a href="https://teralis.dev/labs/snowfall/"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/tile-snowfall.svg" alt="" width="62" height="48" align="left"></a>
+  <a href="https://teralis.dev/labs/snowfall/"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/mark-snowfall.svg" alt="" width="80" height="72" align="left"></a>
   <b>Snowfall</b><br>
   A third person skate and ski game, playable in the browser.<br>
   <a href="https://teralis.dev/labs/snowfall/">teralis.dev/labs/snowfall</a>
 </p>
 
 <p>
-  <a href="https://vitrel.app"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/tile-labs.svg" alt="" width="62" height="48" align="left"></a>
+  <a href="https://vitrel.app"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/mark-labs.svg" alt="" width="80" height="72" align="left"></a>
   <b>Vitrel</b><br>
   An efficient web browser for the Mac, built on the WebKit already in macOS.<br>
   <a href="https://vitrel.app">vitrel.app</a>
 </p>
 
 <p>
-  <a href="https://teralis.dev/labs/seradon/"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/tile-seradon.svg" alt="" width="62" height="48" align="left"></a>
+  <a href="https://teralis.dev/labs/seradon/"><img src="https://raw.githubusercontent.com/teralisdev/.github/main/assets/profile/mark-seradon.svg" alt="" width="80" height="72" align="left"></a>
   <b>Seradon</b><br>
   A modular aerial reconnaissance and tracking platform. Not built or flown yet.<br>
   <a href="https://teralis.dev/labs/seradon/">teralis.dev/labs/seradon</a>
